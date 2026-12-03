@@ -75,6 +75,20 @@ final class PhpExtensionTest extends SnapshotTestCase
     }
 
     /**
+     * install-php-extensions builds the PECL release of APCu, which does not
+     * compile against PHP 8.6; the sury package is patched.
+     */
+    public function testFrankenPhpLeavesApcuOutFromPhp86(): void
+    {
+        $franken = static fn(string $version): array => new PHPService('app')->withMode(PhpMode::FrankenPhp)->withVersion($version)->getExtensions();
+
+        static::assertContains('apcu', $franken('8.5'));
+        static::assertNotContains('apcu', $franken('8.6'));
+        static::assertNotContains('apcu', $franken('8.6.0'));
+        static::assertContains('apcu', new PHPService('app')->withMode(PhpMode::Fpm)->withVersion('8.6')->getExtensions());
+    }
+
+    /**
      * The mode is read when the list is built, not when the service is
      * constructed: withMode() comes after the constructor.
      */

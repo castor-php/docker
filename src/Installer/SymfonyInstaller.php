@@ -32,7 +32,7 @@ final class SymfonyInstaller extends AbstractServiceInstaller implements NeedsDa
         return [
             new Input('name', 'Application name', InputType::Text, 'app'),
             new Input('directory', 'Directory (relative to castor.php)', InputType::Text, static fn(array $answers): string => (string) ($answers['name'] ?? 'app')),
-            new Input('version', 'PHP version', InputType::Text, '8.5'),
+            new Input('version', 'PHP version', InputType::Text, new SymfonyService()->getVersion()),
             new Input('mode', 'Runtime', InputType::Choice, PhpMode::FrankenPhp->value, [PhpMode::FrankenPhp->value, PhpMode::Fpm->value]),
             new Input('domain', 'Domain', InputType::Text, static fn(array $answers): string => \sprintf('%s.%s', $answers['name'] ?? 'app', context()->data['root_domain'] ?? 'castor.local')),
             new Input('symfony_version', 'Symfony version (empty for latest)', InputType::Text, ''),

@@ -449,14 +449,28 @@ class PHPService implements HttpRoutedServiceInterface
      * name things the same — a sury "php-pgsql" ships pdo_pgsql too, where
      * install-php-extensions names one module at a time — so the lists differ.
      *
+     * No APCu for FrankenPHP on PHP 8.6 or later: install-php-extensions builds
+     * the PECL release, and 5.1.28 does not compile against 8.6. sury patches
+     * its package, so the Debian images keep it.
+     *
      * @return list<string>
      */
     protected function getDefaultExtensions(): array
     {
         return match ($this->mode) {
-            PhpMode::FrankenPhp => ['apcu', 'bcmath', 'curl', 'iconv', 'intl', 'mbstring', 'pdo_pgsql', 'pgsql', 'uuid', 'xml', 'zip'],
+            PhpMode::FrankenPhp => [
+                ...$this->hasApcuRelease() ? ['apcu'] : [],
+                'bcmath', 'curl', 'iconv', 'intl', 'mbstring', 'pdo_pgsql', 'pgsql', 'uuid', 'xml', 'zip',
+            ],
             PhpMode::Fpm => ['apcu', 'bcmath', 'curl', 'iconv', 'intl', 'mbstring', 'pgsql', 'uuid', 'xml', 'zip'],
         };
+    }
+
+    private function hasApcuRelease(): bool
+    {
+        $version = $this->getVersionNumber();
+
+        return null === $version || version_compare($version, '8.6', '<');
     }
 
     /**
