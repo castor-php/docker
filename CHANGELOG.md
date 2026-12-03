@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.12.0 - 2026-12-03
 
 ### Added
 
@@ -9,7 +9,6 @@
 * `GoService` has the `test`, `go` and `bash` tasks of `RustService`.
 * `RustService::withNightlyFormatter()`, like on `RustBuilder`: its `qa:fmt` task runs the nightly rustfmt.
 * `HttpRoutedServiceInterface`, for a service routed over HTTP: a Mercure hub allows its pages and a redirection.io agent reaches its port, whatever class it is.
-* The [`generate_compose_files`](configuration.md#using-another-docker-stack) context variable: set to `false`, the plugin writes no `compose.yaml`, `compose.generated.yaml`, `compose.override.yaml` nor bind-mounted directory, for a project whose containers come from another Docker stack. The services still bring their tasks; the tasks running the plugin's stack stop with an error.
 * The [`generate_compose_files`](configuration.md#using-another-docker-stack) context variable: set to `false`, for a project whose stack another tool manages, the plugin writes no `compose.yaml`, `compose.generated.yaml`, `compose.override.yaml` nor bind-mounted directory, and the tasks of the services run on that stack. `docker:service:install`, `docker:service:remove` and `docker:push` stop with an error.
 * The [`compose_file`](configuration.md#using-another-docker-stack) context variable names the compose file every `docker compose` command runs with, `compose.yaml` at the root of the project by default.
 * PHP 8.6. `PhpMode::FrankenPhp` installs no APCu there: no APCu release compiles against it yet.
