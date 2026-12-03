@@ -101,6 +101,12 @@ needed. They are installed once,
 in the stage every container is built on, so the list is the same in the
 application, in the builder and in the workers.
 
+> [!NOTE]
+> `PhpMode::FrankenPhp` on PHP 8.6 leaves `apcu` out: no APCu release compiles
+> against it yet, and `->addExtension('apcu')` fails to build. PIE can build it
+> from the unreleased sources:
+> `->addExtension('apcu/apcu:dev-master', installer: ExtensionInstaller::Pie)`.
+
 A name you add reaches the installer as written, and the installer depends on
 the mode:
 
@@ -366,6 +372,10 @@ of the image — `ext-amqp`, `ext-pgsql` — cannot be installed from a host tha
 does not have it either. PHPStan resolving a class against the wrong PHP
 version, or PHP CS Fixer warning that your host PHP is newer than the one your
 `composer.json` supports, both go away.
+
+> [!NOTE]
+> PHP CS Fixer does not support PHP 8.6 yet: on it, the configuration of the
+> project needs `->setUnsupportedPhpVersionAllowed(true)`.
 
 They are installed in `.castor/vendor/.tools/`, which the builder container
 mounts at `/castor-tools`. The directory being on the host, an installation
