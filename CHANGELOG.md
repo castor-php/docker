@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+* The `symfony` task, and the `bash` task of a PHP application when given a command, exit with the code of that command instead of always succeeding.
+
 ## 0.12.0 - 2026-12-03
 
 ### Added

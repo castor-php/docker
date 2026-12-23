@@ -20,6 +20,7 @@ use Castor\Docker\Service\Builder\ServiceBuilder;
 
 use function Castor\Docker\docker_compose;
 use function Castor\Docker\docker_compose_run;
+use function Castor\Docker\docker_exit_code;
 use function Castor\io;
 use function Castor\Docker\interactive_context;
 use function Castor\context;
@@ -666,12 +667,22 @@ class PHPService implements HttpRoutedServiceInterface
     {
         yield [
             'task' => new AsTask('bash', $this->name, 'Run a bash shell inside the PHP container'),
-            'function' => function (#[AsRawTokens] array $args): void {
+            'function' => function (#[AsRawTokens] array $args): int {
+                // The exit code of a shell is the one of its last command, not
+                // a failure of the task.
                 if (!$args) {
                     $this->runInBuilder(['bash'], c: interactive_context());
-                } else {
-                    $this->runInBuilder($args, c: interactive_context());
+
+                    return 0;
                 }
+
+                /** @var list<string> $args */
+                return docker_exit_code(
+                    $args,
+                    $this->getBuilderServiceName(),
+                    interactive_context(),
+                    workDir: $this->getBuilderWorkingDirectory(),
+                );
             },
         ];
 

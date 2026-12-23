@@ -59,8 +59,9 @@ class SymfonyService extends PHPService
 
         yield [
             'task' => new AsTask('symfony', $this->name, 'Run a Symfony console command'),
-            'function' => function (#[AsRawTokens] array $args): void {
-                docker_exit_code(
+            'function' => function (#[AsRawTokens] array $args): int {
+                /** @var list<string> $args */
+                return docker_exit_code(
                     ['php', 'bin/console', ...$args],
                     $this->getBuilderServiceName(),
                     workDir: $this->getBuilderWorkingDirectory(),

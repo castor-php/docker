@@ -8,6 +8,7 @@ use Castor\Context;
 use Castor\Docker\Event\RegisterServiceEvent;
 use Castor\Docker\Service\GoService;
 use Castor\Docker\Service\PostgresService;
+use Castor\Docker\Service\SymfonyService;
 
 defined('CASTOR_USE_CHDIR') || define('CASTOR_USE_CHDIR', false);
 
@@ -25,4 +26,5 @@ function register_service(RegisterServiceEvent $event): void
 {
     $event->addService(new PostgresService());
     $event->addService((new GoService('api'))->withDirectory(__DIR__ . '/api'));
+    $event->addService((new SymfonyService('app'))->withDirectory(__DIR__ . '/app'));
 }
